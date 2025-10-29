@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XProFit | Premium Athletic Wear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --primary: #0b0f26;
+            --secondary: #1a1f3d;
+            --accent: #e63946;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--primary);
+            background-color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+            margin-right: 10px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+        
+
+.search-container {
+    position: relative;
+    width: 40%;
+    max-width: 500px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.5rem;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    background-color: white;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.search-box:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray);
+    font-size: 1rem;
+}
+
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--light);
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: var(--shadow);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 10;
+    display: none;
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--primary);
+}
+
+.search-item:hover {
+    background-color: #f2f2f2;
+}
+
+.search-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 12px;
+}
+
+
+
+@media (max-width: 1024px) {
+    .search-container {
+        display: none !important;
+    }
+}
+
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        .cta-button:hover {
+            background-color: #d32f2f;
+            transform: translateY(-2px);
+        }
+
+        .products-section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 1rem auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer; 
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .current-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        .original-price {
+            font-size: 1rem;
+            color: var(--gray);
+            text-decoration: line-through;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        /* --- PRODUCT QUICK VIEW MODAL STYLES --- */
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .product-modal {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 1100px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+                .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: var(--accent);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .modal-overlay.open .product-modal {
+            transform: scale(1);
+        }
+
+        .modal-content {
+            display: flex;
+            flex-direction: row;
+            padding: 30px;
+        }
+
+        .modal-gallery {
+            flex: 1;
+            padding-right: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 40%;
+        }
+
+        #modal-main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+        }
+
+        .thumbnail-container {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .thumbnail {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .thumbnail.active, .thumbnail:hover {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .modal-details {
+            flex: 1;
+            padding-left: 30px;
+            border-left: 1px solid #eee;
+        }
+
+        #modal-product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+        .cart-icon {
+    position: relative;
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: white;
+    margin-left: 1.5rem;
+    transition: var(--transition);
+}
+
+.cart-icon:hover {
+    color: var(--accent);
+}
+
+#cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    padding: 2px 6px;
+}
+
+        
+        .product-features-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .product-features {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 30px;
+        }
+
+        .product-features li {
+            margin-bottom: 8px;
+            color: var(--secondary);
+            font-size: 0.95rem;
+        }
+
+        .product-features i {
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--primary);
+            cursor: pointer;
+            z-index: 10;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+        
+        /* Responsive Modal */
+        @media (max-width: 992px) {
+            .modal-content {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .modal-gallery {
+                padding-right: 0;
+                margin-bottom: 20px;
+            }
+
+            .modal-details {
+                padding-left: 0;
+                border-left: none;
+                padding-top: 20px;
+                border-top: 1px solid #eee;
+            }
+
+            #modal-main-image {
+                height: 300px;
+            }
+        }
+        /* --- CART SIDEBAR --- */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 350px;
+    height: 100%;
+    background-color: white;
+    box-shadow: -4px 0 10px rgba(0,0,0,0.2);
+    z-index: 2000;
+    padding: 1.5rem;
+    transition: right 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cart-sidebar.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.cart-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.cart-item-info {
+    flex: 1;
+    margin-left: 10px;
+}
+
+.cart-item-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.cart-item-price {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    color: var(--gray);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.remove-item:hover {
+    color: var(--accent);
+}
+
+.cart-footer {
+    border-top: 2px solid #eee;
+    padding-top: 15px;
+    text-align: center;
+}
+
+.checkout-btn {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    margin-top: 10px;
+}
+
+.checkout-btn:hover {
+    background-color: #d32f2f;
+}
+/* --- CHECKOUT MODAL --- */
+.checkout-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(11, 15, 38, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.checkout-modal-overlay.open {
+    display: flex;
+    opacity: 1;
+}
+
+.checkout-modal {
+    background: white;
+    border-radius: var(--radius);
+    padding: 2rem;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: var(--shadow);
+    position: relative;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.checkout-modal h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.checkout-modal p {
+    color: var(--gray);
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.checkout-modal label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: var(--primary);
+}
+.coupon-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 300px;
+    margin: 10px 0;
+}
+
+.coupon-container input {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    border: 1px solid #ccc;
+    font-size: 0.9rem;
+}
+
+.coupon-container button {
+    padding: 0.5rem 1rem;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.coupon-container p {
+    font-size: 0.85rem;
+    color: green;
+}
+
+/* Desktop view */
+.contact-info {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    gap: 8px;
+}
+
+.contact-info i {
+    color: var(--accent);
+    font-size: 1rem;
+}
+
+/* Make the whole link clickable */
+.contact-info a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Tablet view */
+@media (max-width: 768px) {
+    .contact-info {
+        font-size: 0.85rem;
+        gap: 6px;
+    }
+
+    .contact-info i {
+        font-size: 0.95rem;
+    }
+}
+
+/* Mobile view */
+@media (max-width: 576px) {
+    .contact-info {
+        font-size: 0.8rem;
+        gap: 4px;
+    }
+
+    .contact-info i {
+        font-size: 1rem; /* keep icon readable */
+    }
+
+    /* Stack vertically if needed */
+    .contact-info a {
+        flex-direction: row; /* still horizontal, can switch to column if preferred */
+    }
+}
+
+
+.checkout-modal input {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #ddd;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.checkout-modal input:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 5px rgba(230, 57, 70, 0.3);
+}
+
+.confirm-checkout-btn {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.2rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: var(--transition);
+}
+
+.confirm-checkout-btn:hover {
+    background-color: #d32f2f;
+}
+
+.close-checkout {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--gray);
+    cursor: pointer;
+    transition: var(--transition);
+}
+.close-checkout:hover {
+    color: var(--accent);
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="img/xpro.png" alt="XProFit Logo">
+                XProFit | Wear
+            </div>
+            
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-box" placeholder="Search for products, brands, and more...">
+                <div class="search-results" id="search-results"></div>
+            </div>
+            
+<div class="contact-info">
+    <a href="https://wa.me/96170784061" target="_blank">
+        <i class="fas fa-phone"></i>
+        <span>+961 70784061</span>
+    </a>
+</div>
+
+
+            <div class="cart-icon" id="cart-icon">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count">0</span>
+</div>
+
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elevate Your Performance</h1>
+            <p>Premium compression wear designed for athletes who demand excellence in every movement.</p>
+            <a href="#products" class="cta-button">Shop Collection</a>
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <h2 class="section-title">Our Products</h2>
+        
+        <div class="products-grid">
+            
+            <div class="product-card" data-product-id="1">
+                <div class="product-badge">Sale</div>
+                <img src="img/1st-shirt.png" alt="XPro Drifit Compression Shirt" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">XPro Drifit Compression Shirts</h3>
+                    <div class="product-price">
+                        <span class="current-price">$9.99</span>
+                        <span class="original-price">$12.99</span>
+                    </div>
+                    <button class="add-to-cart">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-product-id="2">
+                <div class="product-badge">Sale</div>
+                <img src="img/last-black.png" alt="XPro Compression Shirt" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">XPro Compression Shirts - Blackout</h3>
+                    <div class="product-price">
+                        <span class="current-price">$9.99</span>
+                        <span class="original-price">$12.99</span>
+                    </div>
+                    <button class="add-to-cart">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-product-id="3">
+                <div class="product-badge">New</div>
+                <img src="img/longsleeve.png" alt="XPro Long Sleeve Compression Shirts" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">XPro Long Sleeve Compression Shirts - Stealth</h3>
+                    <div class="product-price">
+                        <span class="current-price">$11.99</span>
+                    </div>
+                    <button class="add-to-cart">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card" data-product-id="5">
+                <div class="product-badge">New</div>
+                <img src="img/new.png" alt="XPro Gymshark ONYX 5.0 Compression Shirts" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">XPro Gymshark ONYX 5.0 Shirts</h3>
+                    <div class="product-price">
+                        <span class="current-price">$14.99</span>
+                    </div>
+                    <button class="add-to-cart">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-product-id="4">
+                <div class="product-badge">Exclusive</div>
+                <img src="img/gymshark-red.png" alt="XPro Onyx Gymshark Compression Shirts" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">XPro Onyx Red Compression Shirts</h3>
+                    <div class="product-price">
+                        <span class="current-price">$14.99</span>
+                    </div>
+                    <button class="add-to-cart">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About XProFit</h3>
+                <p>Established in 2025, we are a Lebanese online shop dedicated to providing high-quality compression shirts
+                    designed for maximum performance. Our collection features a variety of styles that combine comfort, durability, and style to help athletes and fitness enthusiasts perform at their best. Whether you're training, competing, or staying active, our compression wear supports your every move.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/xprofit.lb" target="_blank" class="social-link" title="Follow us on Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@xprofit.lb" target="_blank" class="social-link" title="Follow us on TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="https://wa.me/96170784061" target="_blank" class="social-link" title="Chat with us on WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> +961 70784061</li>
+                    <li><i class="fas fa-envelope"></i> smongral12@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Beirut, Lebanon</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 XProFit. All rights reserved.
+        </div>
+    </footer>
+
+
+    <div class="modal-overlay" id="product-modal-overlay">
+        <div class="product-modal">
+            <button class="close-modal" id="close-modal-btn">&times;</button>
+            <div class="modal-content">
+                <div class="modal-gallery">
+                    <img id="modal-main-image" src="" alt="Main Product Image">
+                    <div class="thumbnail-container" id="modal-thumbnail-container">
+                        </div>
+                    <button class="add-to-cart" id="modal-add-to-cart">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart - <span id="modal-price-in-button"></span>
+                    </button>
+                </div>
+                <div class="modal-details">
+                    <h2 id="modal-product-name"></h2>
+                    <div class="product-price">
+                        <span class="current-price" id="modal-product-price"></span>
+                        <span class="original-price" id="modal-product-original-price"></span>
+                    </div>
+                    
+                    <p class="product-features-title">The XProFit Edge:</p>
+                    <p id="modal-product-full-description" style="margin-bottom: 25px; color: var(--gray); font-size: 1rem;"></p>
+                    
+                    <ul class="product-features">
+                        <li><i class="fas fa-check-circle"></i> **4-Way Stretch Fabric:** Ultimate mobility and comfort.</li>
+                        <li><i class="fas fa-check-circle"></i> **X-Dry Technology:** Keeps you dry even during intense training.</li>
+                        <li><i class="fas fa-check-circle"></i> **Flatlock Seams:** Prevents chafing for a smooth feel.</li>
+                        <li><i class="fas fa-check-circle"></i> **Targeted Compression:** Aids recovery and reduces muscle fatigue.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button id="close-cart"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="cart-footer">
+        <p>Total: <span id="cart-total">$0.00</span></p>
+        <button class="checkout-btn">Checkout</button>
+    </div>
+</div>
+<!-- Checkout Modal -->
+<div class="checkout-modal-overlay" id="checkout-modal">
+    <div class="checkout-modal">
+        <button class="close-checkout" id="close-checkout">&times;</button>
+        <h2>Checkout</h2>
+        <p>Please enter your details to complete your order:</p>
+
+        <form id="checkout-form">
+            <label for="customer-name">Full Name</label>
+            <input type="text" id="customer-name" name="name" placeholder="Enter your name" required>
+
+            <label for="customer-phone">Phone Number</label>
+            <input type="tel" id="customer-phone" name="phone" placeholder="+961 70 123 456" required>
+
+            <button type="submit" class="confirm-checkout-btn">Confirm</button>
+        </form>
+    </div>
+</div>
+
+
+    <script>
+        // --- PRODUCT DATA ---
+        // NOTE: The gallery images (e.g., 'img/1st-shirt-view2.png') are placeholders. 
+        // You will need to create and upload these images for the gallery to work.
+        const products = [
+            { 
+                id: 1,
+                name: 'XPro Drifit Compression Shirts', 
+                price: '$9.99', 
+                originalPrice: '$12.99',
+                image: 'img/1st-shirt.png',
+                fullDescription: "Introducing the **Drifit Velocity Tee**, your new high-performance essential. Crafted with our signature **X-Dry Technology**, this shirt pulls sweat away from your skin instantly, keeping you cool and focused. The lightweight, breathable compression targets key muscle groups to enhance circulation and accelerate recovery. Perfect for running, lifting, or any high-intensity activity.",
+                category: 'Shirts',
+                gallery: ['img/1st-shirt.png', 'img/1st-shirt-view2.png']
+            },
+            { 
+                id: 2,
+                name: 'XPro Compression Shirts - Blackout', 
+                price: '$9.99', 
+                originalPrice: '$13.99',
+                image: 'img/last-black.png',
+                fullDescription: "The **Blackout Performance Baselayer** offers a sleek, minimal look with maximum function. Its durable, premium fabric feels like a second skin, providing muscle stability without restricting movement. The enhanced breathability zones prevent overheating, making it your go-to shirt for all seasons. Dominate your workout in stealth-mode.",
+                category: 'Shirts',
+                gallery: ['img/last-black.png', 'img/last-black-view2.png']
+            },
+            { 
+                id: 3,
+                name: 'XPro Long Sleeve Compression Shirts - Stealth', 
+                price: '$11.99', 
+                image: 'img/longsleeve.png',
+                fullDescription: "Built for endurance and colder conditions, the **Stealth Long Sleeve** is a game-changer. It provides comprehensive coverage and warmth without sacrificing ventilation. The ergonomic fit ensures a full range of motion, making it ideal for outdoor training, functional fitness, or as a layering piece. Stay in the zone, regardless of the weather.",
+                category: 'Shorts',
+                gallery: ['img/longsleeve.png', 'img/longsleeve-view2.png']
+            },
+            { 
+                id: 5,
+                name: 'XPro Gymshark ONYX 5.0 Shirts', 
+                price: '$14.99', 
+                image: 'img/new.png',
+                fullDescription: "Experience the next level of athletic wear with the **ONYX 5.0**. This shirt features the latest iteration of our fabric technology, offering superior muscle compression and a luxuriously soft hand-feel. It's engineered for elite performance, ensuring your muscles stay primed and supported throughout your most demanding sessions. The ultimate tool for recovery and performance.",
+                category: 'Shirts',
+                gallery: ['img/new.png', 'img/new-view2.png', 'img/gymshark3.png']
+            },
+            { 
+                id: 4,
+                name: 'XPro Onyx Red Compression Shirts', 
+                price: '$14.99', 
+                image: 'img/gymshark-red.png',
+                fullDescription: "Make a statement with the **Onyx Red Power Tee**. Its vibrant design is matched by its ferocious performance capabilities. Featuring advanced moisture-wicking and a second-skin fit, this shirt helps regulate body temperature and offers targeted compression. It's the perfect blend of bold style and serious athletic function.",
+                category: 'Leggings',
+                gallery: ['img/gymshark-red.png', 'img/gymshark-red-view2.png', 'img/redshark.png']
+            }
+        ];
+
+        // --- MODAL AND INTERACTIVITY LOGIC ---
+        const modalOverlay = document.getElementById('product-modal-overlay');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const mainImage = document.getElementById('modal-main-image');
+        const thumbnailContainer = document.getElementById('modal-thumbnail-container');
+        const modalName = document.getElementById('modal-product-name');
+        const modalPrice = document.getElementById('modal-product-price');
+        const modalOriginalPrice = document.getElementById('modal-product-original-price');
+        const modalFullDescription = document.getElementById('modal-product-full-description');
+        const modalPriceInButton = document.getElementById('modal-price-in-button');
+        const modalAddToCartBtn = document.getElementById('modal-add-to-cart');
+        const searchInput = document.querySelector('.search-box');
+        const resultsDiv = document.getElementById('search-results');
+
+        // Function to close the modal
+        function closeProductModal() {
+            modalOverlay.classList.remove('open');
+            document.body.style.overflow = ''; // Restore background scrolling
+        }
+
+        // Function to open the modal and populate content
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+
+            if (!product) return;
+
+            // 1. Populate details
+            modalName.textContent = product.name;
+            modalPrice.textContent = product.price;
+            modalPriceInButton.textContent = product.price;
+            modalFullDescription.innerHTML = product.fullDescription; 
+
+            if (product.originalPrice) {
+                modalOriginalPrice.textContent = product.originalPrice;
+                modalOriginalPrice.style.display = 'inline';
+            } else {
+                modalOriginalPrice.style.display = 'none';
+            }
+            
+            // Re-map the modal Add to Cart button's action
+// Re-map the modal Add to Cart button's action
+modalAddToCartBtn.onclick = () => {
+    addToCart(product.id); // ✅ actually adds it to cart!
+
+    modalAddToCartBtn.innerHTML = `<i class="fas fa-check"></i> Added!`;
+    modalAddToCartBtn.style.backgroundColor = '#28a745';
+    
+    setTimeout(() => {
+        modalAddToCartBtn.innerHTML = `<i class="fas fa-shopping-cart"></i> Add to Cart - ${product.price}`;
+        modalAddToCartBtn.style.backgroundColor = '';
+    }, 2000);
+};
+// --- CHECKOUT MODAL LOGIC ---
+const checkoutModal = document.getElementById('checkout-modal');
+const closeCheckoutBtn = document.getElementById('close-checkout');
+const checkoutForm = document.getElementById('checkout-form');
+const checkoutBtn = document.querySelector('.checkout-btn');
+
+// Open checkout modal
+checkoutBtn.addEventListener('click', () => {
+    if (cart.length === 0) {
+        alert('Your cart is empty. Please add items before checking out.');
+        return;
+    }
+    checkoutModal.classList.add('open');
+});
+
+// Close checkout modal
+closeCheckoutBtn.addEventListener('click', () => {
+    checkoutModal.classList.remove('open');
+});
+
+// Submit form
+// Submit form (send to Discord webhook)
+checkoutForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('customer-name').value.trim();
+    const phone = document.getElementById('customer-phone').value.trim();
+
+    if (!name || !phone) {
+        alert('Please fill out all fields.');
+        return;
+    }
+
+    // Build cart summary
+    let orderSummary = cart.map(item => 
+        `• ${item.name} — ${item.price} x ${item.qty}`
+    ).join('\n');
+
+    if (!orderSummary) orderSummary = 'No items found.';
+
+    // Discord message payload
+    const webhookURL = "https://discord.com/api/webhooks/1432782819490271354/uG3iF_S2sBd6Yj-9_kP5yCDc-oaB7o9Q0udU13JRgQj_BXULElg5mXJH8Z948DCBimnc";
+    
+    const payload = {
+        username: "XProFit Orders",
+        avatar_url: "https://i.imgur.com/lkpI8uE.png", // optional
+        embeds: [{
+            title: "🛍️ New Checkout Order",
+            color: 0xe63946,
+            fields: [
+                { name: "👤 Customer Name", value: name, inline: true },
+                { name: "📞 Phone Number", value: phone, inline: true },
+                { name: "🧾 Ordered Items", value: orderSummary },
+                { name: "💰 Total", value: cartTotal.textContent }
+            ],
+            footer: {
+                text: "XProFit Order System",
+                icon_url: "https://i.imgur.com/lkpI8uE.png"
+            },
+            timestamp: new Date()
+        }]
+    };
+
+    try {
+        await fetch(webhookURL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+
+        // Confirmation for customer
+        alert(`Thank you, ${name}! Your order has been placed.\nWe will contact you at ${phone}.`);
+
+        // Close modals and clear cart
+        checkoutModal.classList.remove('open');
+        cartSidebar.classList.remove('open');
+        cart = [];
+        updateCartUI();
+        checkoutForm.reset();
+
+    } catch (error) {
+        console.error("Error sending to Discord:", error);
+        alert("There was a problem sending your order. Please try again.");
+    }
+});
+// Define available coupons and their discount percentages
+const coupons = {
+    "DISCOUNT10": 10, // 10% off
+    "SAVE20": 20,     // 20% off
+};
+
+// Get DOM elements
+
+
+
+            // 2. Populate Image Gallery
+            mainImage.src = product.gallery[0];
+            mainImage.alt = product.name;
+            thumbnailContainer.innerHTML = '';
+
+            product.gallery.forEach((imgSrc, index) => {
+                const thumbnail = document.createElement('img');
+                thumbnail.src = imgSrc;
+                thumbnail.alt = `${product.name} View ${index + 1}`;
+                thumbnail.classList.add('thumbnail');
+                
+                if (index === 0) {
+                    thumbnail.classList.add('active');
+                }
+
+                // Thumbnail click handler
+                thumbnail.addEventListener('click', () => {
+                    mainImage.src = imgSrc;
+                    document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+                    thumbnail.classList.add('active');
+                });
+
+                thumbnailContainer.appendChild(thumbnail);
+            });
+
+            // 3. Show Modal
+            modalOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden'; // Lock background scroll
+        }
+
+        // --- CART LOGIC ---
+let cart = [];
+
+// Selectors
+const cartIcon = document.getElementById('cart-icon');
+const cartSidebar = document.getElementById('cart-sidebar');
+const closeCartBtn = document.getElementById('close-cart');
+const cartItemsContainer = document.getElementById('cart-items');
+const cartTotal = document.getElementById('cart-total');
+const cartCount = document.getElementById('cart-count');
+
+// Open & Close
+cartIcon.addEventListener('click', () => cartSidebar.classList.add('open'));
+closeCartBtn.addEventListener('click', () => cartSidebar.classList.remove('open'));
+
+// Add to cart function
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+
+    const existing = cart.find(item => item.id === productId);
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ ...product, qty: 1 });
+    }
+
+    updateCartUI();
+}
+
+// Remove item
+function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    updateCartUI();
+}
+
+// Update cart UI
+function updateCartUI() {
+    cartItemsContainer.innerHTML = '';
+
+    if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p>Your cart is empty.</p>';
+        cartTotal.textContent = '$0.00';
+        cartCount.textContent = '0';
+        return;
+    }
+
+    let total = 0;
+
+    cart.forEach(item => {
+        const price = parseFloat(item.price.replace('$', '')) * item.qty;
+        total += price;
+
+        const div = document.createElement('div');
+        div.classList.add('cart-item');
+        div.innerHTML = `
+            <img src="${item.image}" alt="${item.name}">
+            <div class="cart-item-info">
+                <div class="cart-item-name">${item.name}</div>
+                <div class="cart-item-price">${item.price} x ${item.qty}</div>
+            </div>
+            <button class="remove-item" onclick="removeFromCart(${item.id})">
+                <i class="fas fa-trash"></i>
+            </button>
+        `;
+        cartItemsContainer.appendChild(div);
+    });
+
+    cartTotal.textContent = `$${total.toFixed(2)}`;
+    cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+}
+
+// Hook up Add to Cart buttons
+document.querySelectorAll('.add-to-cart').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.stopPropagation(); // stop opening modal
+        const productId = parseInt(this.closest('.product-card').dataset.productId);
+        addToCart(productId);
+
+        // Small animation feedback
+        this.innerHTML = '<i class="fas fa-check"></i> Added!';
+        this.style.backgroundColor = '#28a745';
+        setTimeout(() => {
+            this.innerHTML = '<i class="fas fa-shopping-cart"></i> Add to Cart';
+            this.style.backgroundColor = '';
+        }, 1500);
+    });
+});
+
+        // Add click listeners to all product cards
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                // Prevent modal from opening if the click was directly on the "Add to Cart" button
+                if (e.target.closest('.add-to-cart')) {
+                    return; 
+                }
+                
+                const productId = parseInt(card.getAttribute('data-product-id'));
+                openProductModal(productId);
+            });
+        });
+
+        // Add close listeners for the modal
+        closeModalBtn.addEventListener('click', closeProductModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeProductModal();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('open')) {
+                closeProductModal();
+            }
+        });
+
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            if (searchTerm.length === 0) {
+                resultsDiv.style.display = 'none';
+                return;
+            }
+            
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) || 
+                product.fullDescription.toLowerCase().includes(searchTerm) ||
+                product.category.toLowerCase().includes(searchTerm)
+            );
+            
+            if (filteredProducts.length > 0) {
+                resultsDiv.innerHTML = filteredProducts.map(product => `
+                    <div class="search-item" data-product-id="${product.id}" onclick="openProductModal(${product.id}); document.getElementById('search-results').style.display='none';">
+                        <img src="${product.image}" alt="${product.name}" style="width: 50px; height: 50px; object-fit: cover; margin-right: 12px; border-radius: 4px;">
+                        <div class="search-item-info">
+                            <div class="search-item-name">${product.name}</div>
+                            <div class="search-item-price">${product.price} ${product.originalPrice ? `<span style="text-decoration: line-through; color: #999; margin-left: 5px;">${product.originalPrice}</span>` : ''}</div>
+                        </div>
+                    </div>
+                `).join('');
+                resultsDiv.style.display = 'block';
+            } else {
+                resultsDiv.innerHTML = '<div class="search-item" style="cursor: default; color: #333;">No products found</div>';
+                resultsDiv.style.display = 'block';
+            }
+        });
+
+        // Hide results when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !resultsDiv.contains(e.target) && !e.target.closest('.search-item')) {
+                resultsDiv.style.display = 'none';
+            }
+        });
+
+        // Add to cart functionality for main page cards
+        document.querySelectorAll('.products-grid .add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productName = this.closest('.product-card').querySelector('.product-name').textContent;
+                
+                this.innerHTML = '<i class="fas fa-check"></i> Added to Cart';
+                this.style.backgroundColor = '#28a745';
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-shopping-cart"></i> Add to Cart';
+                    this.style.backgroundColor = '';
+                }, 2000);
+                
+                console.log(`Added ${productName} to cart`);
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
